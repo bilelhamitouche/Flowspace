@@ -23,6 +23,10 @@
     --color-primary-hover: var(--primary-hover);
     --color-primary-foreground: var(--primary-foreground);
 
+    --color-destructive: var(--destructive);
+    --color-destructive-hover: var(--destructive-hover);
+    --color-destructive-foreground: var(--destructive-foreground);
+
     --color-muted: var(--muted);
     --color-muted-foreground: var(--muted-foreground);
 
@@ -45,6 +49,10 @@
     --primary-hover: #115e59;
     --primary-foreground: #ffffff;
 
+    --destructive: #be123c;
+    --destructive-hover: #9f1239;
+    --destructive-foreground: #ffffff;
+
     --muted: #f0f0ed;
     --muted-foreground: #666660;
 
@@ -66,6 +74,10 @@
     --primary: #5eead4;
     --primary-hover: #99f6e4;
     --primary-foreground: #191a18;
+
+    --destructive: #fb7185;
+    --destructive-hover: #fda4af;
+    --destructive-foreground: #191a18;
 
     --muted: #272825;
     --muted-foreground: #adada5;
