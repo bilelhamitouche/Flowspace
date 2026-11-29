@@ -18,6 +18,10 @@ class CreateDefaultWorkspace
             'role' => 'owner',
         ]);
 
+        $user->update([
+            'current_workspace_id' => $workspace->id,
+        ]);
+
         return $workspace;
     }
 }

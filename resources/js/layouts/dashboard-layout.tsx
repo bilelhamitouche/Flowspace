@@ -14,14 +14,17 @@ export default function DashboardLayout({
 }: {
     children: React.ReactNode;
 }) {
-    const { auth } = usePage().props;
+    const { auth, workspaces, currentWorkspace } = usePage().props;
     return (
         <SidebarProvider>
             <div className="flex h-screen w-full">
                 <Sidebar className="p-2">
                     <SidebarHeader className="flex w-full flex-col items-center justify-center">
                         <Logo dark={true} />
-                        <WorkspaceSwitcher />
+                        <WorkspaceSwitcher
+                            workspaces={workspaces}
+                            currentWorkspace={currentWorkspace}
+                        />
                     </SidebarHeader>
                     <SidebarContent>
                         <p>Hello World</p>

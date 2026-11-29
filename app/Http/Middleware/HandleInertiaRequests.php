@@ -41,6 +41,13 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'workspaces' => fn () => $request->user()
+            ? $request->user()
+                ->workspaces()
+                ->select('workspaces.id', 'workspaces.name')
+                ->get() : [],
+            'currentWorkspace' => fn () => $request->user()
+            ? $request->user()->currentWorkspace : null,
         ];
     }
 }
