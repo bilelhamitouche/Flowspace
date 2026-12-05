@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignIdFor(User::class, 'created_by')->nullable()->constrained()->nullOnDelete();
             $table->string('name');
             $table->text('description')->nullable();
+            $table->enum('priority', ['low', 'medium', 'high']);
             $table->unsignedInteger('position')->default(0);
             $table->timestamps();
             $table->unique(['status_id', 'name']);

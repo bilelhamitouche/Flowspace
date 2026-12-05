@@ -19,7 +19,7 @@ return new class extends Migration
             $table->json('settings')->nullable();
             $table->string('name');
             $table->boolean('is_default')->default(false);
-            $table->enum('type', ['board', 'list', 'grid', 'table'])->default('board');
+            $table->enum('type', ['board', 'list', 'table'])->default('board');
             $table->timestamps();
         });
     }
