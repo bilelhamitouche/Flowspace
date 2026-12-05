@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['workspace_id', 'created_by', 'name', 'color', 'description', 'start_date', 'due_date'])]
+#[Fillable(['workspace_id', 'created_by', 'name', 'color', 'description', 'background_image', 'start_date', 'due_date'])]
 class Project extends Model
 {
     use HasFactory;
