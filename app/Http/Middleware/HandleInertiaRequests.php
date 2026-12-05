@@ -48,6 +48,7 @@ class HandleInertiaRequests extends Middleware
                 ->get() : [],
             'currentWorkspace' => fn () => $request->user()
             ? $request->user()->currentWorkspace : null,
+            'preferences' => fn () => $request->user() ? $request->user()->preferences : null,
         ];
     }
 }
