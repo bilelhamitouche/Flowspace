@@ -5,11 +5,16 @@ import GetStarted from "@/components/get-started";
 import Header from "@/components/header";
 import Hero from "@/components/hero";
 import Pricing from "@/components/pricing";
-import { Head } from "@inertiajs/react";
+import { ThemeProvider } from "@/components/theme-toggle";
+import { Head, router, usePage } from "@inertiajs/react";
 
 export default function Welcome() {
+    const { auth } = usePage().props;
+    if (auth.user) {
+        return router.visit(`/workspaces/${auth.user.current_workspace_id}`);
+    }
     return (
-        <>
+        <ThemeProvider forceLight>
             <Head title="Flowspace" />
             <div className="bg-background text-foreground flex min-h-screen flex-col">
                 <Header />
@@ -28,6 +33,6 @@ export default function Welcome() {
                     <Footer />
                 </div>
             </div>
-        </>
+        </ThemeProvider>
     );
 }
