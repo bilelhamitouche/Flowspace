@@ -55,7 +55,9 @@ class SocialLoginController extends Controller
 
         request()->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'));
+        return redirect()->intended(route('workspaces.show', [
+            'workspace' => $user->current_workspace_id,
+        ]));
     }
 
     public function redirect(string $provider = 'google')
