@@ -3,6 +3,7 @@ import {
     FaCalendarDays,
     FaChartGantt,
     FaFolderTree,
+    FaGears,
     FaInbox,
     FaStar,
     FaUsers,
@@ -21,11 +22,11 @@ import WorkspaceSwitcher from "./workspace-switcher";
 import { usePage } from "@inertiajs/react";
 
 export default function AppSidebar() {
-    const { workspaces, currentWorkspace, preferences } = usePage().props;
+    const { workspaces, currentWorkspace } = usePage().props;
     return (
         <Sidebar className="p-2">
             <SidebarHeader className="flex w-full flex-col items-center justify-center">
-                <Logo dark={preferences === "dark"} />
+                <Logo />
                 <WorkspaceSwitcher
                     workspaces={workspaces}
                     currentWorkspace={currentWorkspace}
@@ -86,6 +87,14 @@ export default function AppSidebar() {
                             >
                                 <FaUsers />
                                 <span>Members</span>
+                            </SidebarMenuLink>
+                        </SidebarMenuItem>
+                        <SidebarMenuItem>
+                            <SidebarMenuLink
+                                href={`/workspaces/${currentWorkspace.id}/settings`}
+                            >
+                                <FaGears />
+                                <span>Settings</span>
                             </SidebarMenuLink>
                         </SidebarMenuItem>
                     </SidebarMenu>
