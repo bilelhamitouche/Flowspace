@@ -11,6 +11,7 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 import { Drawer } from "@base-ui/react";
 import { LuPanelLeftOpen, LuPanelLeftClose } from "react-icons/lu";
 import { cn } from "@/lib/utils";
+import { Link, usePage } from "@inertiajs/react";
 
 export type SidebarProps = ComponentProps<"aside">;
 
@@ -30,7 +31,7 @@ export default function Sidebar({
                 open ? "w-2xs" : "w-0",
             )}
         >
-            <aside className="bg-primary text-background flex h-full flex-col p-2">
+            <aside className="bg-background text-foreground border-border flex h-full flex-col border-r p-2">
                 {children}
             </aside>
         </div>
@@ -115,19 +116,51 @@ export function SidebarFooter({ children, ...props }: ComponentProps<"div">) {
     );
 }
 
-export function SidebarMenu({ children, ...props }: ComponentProps<"div">) {
+export function SidebarMenu({ children, ...props }: ComponentProps<"ul">) {
     return (
-        <div className="flex w-full flex-col gap-1" {...props}>
+        <ul className="flex w-full flex-col gap-1" {...props}>
             {children}
-        </div>
+        </ul>
+    );
+}
+
+export function SidebarMenuItem({ children, ...props }: ComponentProps<"li">) {
+    return (
+        <li className="flex w-full gap-1" {...props}>
+            {children}
+        </li>
     );
 }
 
 export function SidebarMenuButton({ children, ...props }: ButtonProps) {
     return (
-        <Button className="w-full" {...props}>
+        <Button
+            variant="ghost"
+            className="flex w-full items-center justify-start gap-2"
+            {...props}
+        >
             {children}
         </Button>
+    );
+}
+
+export function SidebarMenuLink({
+    children,
+    href,
+    ...props
+}: ButtonProps & {
+    href: string;
+}) {
+    const { url } = usePage();
+    const isActive = href === url;
+    return (
+        <Button
+            nativeButton={false}
+            variant="ghost"
+            className={`flex w-full items-center justify-start gap-2 ${isActive ? "bg-primary/20 text-primary" : ""}`}
+            render={<Link href={href}>{children}</Link>}
+            {...props}
+        />
     );
 }
 
@@ -141,9 +174,9 @@ export function MobileSidebar({ children, ...props }: SidebarProps) {
             {...props}
         >
             <Drawer.Portal>
-                <Drawer.Backdrop className="bg-foreground/50 fixed inset-0 z-40 transition-opacity duration-300 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+                <Drawer.Backdrop className="bg-foreground/50 fixed inset-0 z-40 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0" />
                 <Drawer.Viewport className="fixed inset-0 z-50">
-                    <Drawer.Popup className="bg-primary text-background relative flex h-full w-full flex-col border-0 shadow-none transition-transform duration-300 ease-in-out outline-none data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full">
+                    <Drawer.Popup className="bg-primary text-background relative flex h-full w-full flex-col border-0 transition-transform duration-300 ease-in-out outline-none data-ending-style:-translate-x-full data-starting-style:-translate-x-full">
                         {children}
                     </Drawer.Popup>
                 </Drawer.Viewport>
