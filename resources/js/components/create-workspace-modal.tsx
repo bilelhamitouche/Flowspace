@@ -1,30 +1,44 @@
-import { Dialog } from "@base-ui/react";
+import { Dialog, Toast } from "@base-ui/react";
 import { FaCirclePlus } from "react-icons/fa6";
 import Button from "./ui/button";
 import Input from "./ui/input";
 import { useForm } from "@inertiajs/react";
-import { SubmitEvent } from "react";
+import { SubmitEvent, useState } from "react";
+import Textarea from "./ui/textarea";
 
 export default function CreateWorkspaceModal({
     loading,
 }: {
     loading: boolean;
 }) {
+    const [open, setOpen] = useState(false);
+    const toastManager = Toast.useToastManager();
     const { data, setData, post, processing, errors } = useForm({
         name: "",
-        description: null,
+        description: "",
     });
     function submit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         post("/workspaces", {
             onSuccess: () => {
-                console.log(data, errors);
+                setOpen(false);
+                toastManager.add({
+                    title: "Success!!",
+                    description: "Workspace created successfully",
+                    type: "success",
+                });
             },
-            onError: () => {},
+            onError: () => {
+                toastManager.add({
+                    title: "Error!!",
+                    description: "Could not create workspace",
+                    type: "error",
+                });
+            },
         });
     }
     return (
-        <Dialog.Root>
+        <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger
                 render={
                     <Button size="lg" className="w-full">
@@ -62,6 +76,11 @@ export default function CreateWorkspaceModal({
                                 placeholder="Enter workspace name"
                                 className="w-full"
                             />
+                            {errors.name && (
+                                <span className="text-destructive text-sm">
+                                    {errors.name}
+                                </span>
+                            )}
                         </div>
                         <div className="flex w-full flex-col items-start gap-2">
                             <label
@@ -70,7 +89,7 @@ export default function CreateWorkspaceModal({
                             >
                                 Description
                             </label>
-                            <Input
+                            <Textarea
                                 id="description"
                                 name="description"
                                 value={data.description}
@@ -80,6 +99,11 @@ export default function CreateWorkspaceModal({
                                 placeholder="Enter workspace description"
                                 className="w-full"
                             />
+                            {errors.description && (
+                                <span className="text-destructive text-sm">
+                                    {errors.description}
+                                </span>
+                            )}
                         </div>
                         <div className="flex w-full items-center justify-end gap-3">
                             <Dialog.Close
