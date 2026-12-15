@@ -4,7 +4,8 @@ import { ButtonProps as BaseButtonProps } from "@base-ui/react/button";
 
 type ButtonVariant =
     "primary" | "secondary" | "outline" | "ghost" | "destructive";
-type ButtonSize = "icon" | "sm" | "md" | "lg" | "xl";
+type ButtonSize =
+    "icon-sm" | "icon" | "icon-lg" | "icon-xl" | "sm" | "md" | "lg" | "xl";
 
 export type ButtonProps = BaseButtonProps & {
     variant?: ButtonVariant;
@@ -29,14 +30,17 @@ const variants: Record<ButtonVariant, string> = {
         "hover:bg-surface-secondary",
     ].join(" "),
     destructive: [
-        "bg-red-700 text-background",
-        "hover:bg-red-800",
+        "bg-destructive text-background",
+        "hover:bg-destructive-hover",
         "border-transparent",
     ].join(" "),
 };
 
 const sizes: Record<ButtonSize, string> = {
-    icon: "p-1",
+    "icon-sm": "p-1",
+    icon: "p-2",
+    "icon-lg": "p-3",
+    "icon-xl": "p-4",
     sm: "h-7 px-2 text-xs",
     md: "h-8 px-3 text-sm",
     lg: "h-10 px-4 text-sm",
