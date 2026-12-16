@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Workspace;
+use App\Models\WorkspaceMember;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class WorkspaceController extends Controller
 {
@@ -15,19 +18,31 @@ class WorkspaceController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        //
+        $user = $request->user();
+        $validated = $request->validate([
+            'name' => ['required', 'string'],
+            'description' => ['nullable', 'string'],
+        ]);
+
+        DB::transaction(function () use ($validated, $user) {
+            $workspace = Workspace::create($validated);
+            WorkspaceMember::create([
+                'user_id' => $user->id,
+                'workspace_id' => $workspace->id,
+            ]);
+
+            $user->update([
+                'current_workspace_id' => $workspace->id,
+            ]);
+        });
+
+        return redirect()->intended(route('workspaces.show', [
+            'workspace' => $user->current_workspace_id,
+        ]));
     }
 
     /**
@@ -35,7 +50,9 @@ class WorkspaceController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return inertia('workspaces/workspace', [
+            'workspace' => $id,
+        ]);
     }
 
     /**
@@ -76,6 +93,8 @@ class WorkspaceController extends Controller
             'current_workspace_id' => $validated['workspace_id'],
         ]);
 
-        return back();
+        return redirect()->intended(route('workspaces.show', [
+            'workspace' => $user->current_workspace_id,
+        ]));
     }
 }
