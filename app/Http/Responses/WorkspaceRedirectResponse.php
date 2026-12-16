@@ -16,7 +16,7 @@ class WorkspaceRedirectResponse implements LoginResponse, RegisterResponse
             return redirect()->route('login');
         }
 
-        return redirect()->route('workspaces.show', [
+        return redirect()->route('workspace.projects', [
             'workspace' => $user->current_workspace_id,
         ]);
     }
