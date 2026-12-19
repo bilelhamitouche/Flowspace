@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['name', 'description'])]
+#[Fillable(['name', 'description', 'logo'])]
 class Workspace extends Model
 {
     /** @use HasFactory<WorkspaceFactory> */
